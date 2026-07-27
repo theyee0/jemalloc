@@ -1327,7 +1327,7 @@ int __posix_memalign(void **r, size_t a, size_t s) PREALIAS(je_posix_memalign);
  */
 
 JEMALLOC_ALWAYS_INLINE unsigned
-mallocx_tcache_get(int flags) {
+mallocx_tcache_get(uint64_t flags) {
 	if (likely((flags & MALLOCX_TCACHE_MASK) == 0)) {
 		return TCACHE_IND_AUTOMATIC;
 	} else if ((flags & MALLOCX_TCACHE_MASK) == MALLOCX_TCACHE_NONE) {
@@ -1338,7 +1338,7 @@ mallocx_tcache_get(int flags) {
 }
 
 JEMALLOC_ALWAYS_INLINE unsigned
-mallocx_arena_get(int flags) {
+mallocx_arena_get(uint64_t flags) {
 	if (unlikely((flags & MALLOCX_ARENA_MASK) != 0)) {
 		return MALLOCX_ARENA_GET(flags);
 	} else {
@@ -1364,7 +1364,7 @@ JEMALLOC_EXPORT JEMALLOC_ALLOCATOR JEMALLOC_RESTRICT_RETURN smallocx_return_t
  *  - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86488
  */
     JEMALLOC_SMALLOCX_CONCAT_HELPER2(je_smallocx_, JEMALLOC_VERSION_GID_IDENT)(
-        size_t size, int flags) {
+        size_t size, uint64_t flags) {
 	/*
 	 * Note: the attribute JEMALLOC_ALLOC_SIZE(1) cannot be
 	 * used here because it makes writing beyond the `size`
@@ -1410,7 +1410,7 @@ JEMALLOC_EXPORT JEMALLOC_ALLOCATOR JEMALLOC_RESTRICT_RETURN smallocx_return_t
 JEMALLOC_EXPORT
 JEMALLOC_ALLOCATOR JEMALLOC_RESTRICT_RETURN void JEMALLOC_NOTHROW *
 JEMALLOC_ATTR(malloc) JEMALLOC_ALLOC_SIZE(1)
-    je_mallocx(size_t size, int flags) {
+    je_mallocx(size_t size, uint64_t flags) {
 	void          *ret;
 	static_opts_t  sopts;
 	dynamic_opts_t dopts;
@@ -1503,7 +1503,7 @@ irallocx_prof(tsd_t *tsd, void *old_ptr, size_t old_usize, size_t size,
 }
 
 static void *
-do_rallocx(void *ptr, size_t size, int flags, bool is_realloc) {
+do_rallocx(void *ptr, size_t size, uint64_t flags, bool is_realloc) {
 	void    *p;
 	tsd_t   *tsd;
 	size_t   usize;
@@ -1583,7 +1583,7 @@ label_oom:
 
 JEMALLOC_EXPORT
 JEMALLOC_ALLOCATOR JEMALLOC_RESTRICT_RETURN void JEMALLOC_NOTHROW *
-JEMALLOC_ALLOC_SIZE(2) je_rallocx(void *ptr, size_t size, int flags) {
+JEMALLOC_ALLOC_SIZE(2) je_rallocx(void *ptr, size_t size, uint64_t flags) {
 	LOG("core.rallocx.entry", "ptr: %p, size: %zu, flags: %d", ptr, size,
 	    flags);
 	void *ret = do_rallocx(ptr, size, flags, false);
@@ -1767,7 +1767,7 @@ ixallocx_prof(tsd_t *tsd, void *ptr, size_t old_usize, size_t size,
 }
 
 JEMALLOC_EXPORT size_t JEMALLOC_NOTHROW
-je_xallocx(void *ptr, size_t size, size_t extra, int flags) {
+je_xallocx(void *ptr, size_t size, size_t extra, uint64_t flags) {
 	tsd_t *tsd;
 	size_t usize, old_usize;
 	size_t alignment = MALLOCX_ALIGN_GET(flags);
@@ -1852,7 +1852,7 @@ label_not_resized:
 }
 
 JEMALLOC_EXPORT size_t JEMALLOC_NOTHROW
-JEMALLOC_ATTR(pure) je_sallocx(const void *ptr, int flags) {
+JEMALLOC_ATTR(pure) je_sallocx(const void *ptr, uint64_t flags) {
 	size_t  usize;
 	tsdn_t *tsdn;
 
@@ -1878,7 +1878,7 @@ JEMALLOC_ATTR(pure) je_sallocx(const void *ptr, int flags) {
 }
 
 JEMALLOC_EXPORT void JEMALLOC_NOTHROW
-je_dallocx(void *ptr, int flags) {
+je_dallocx(void *ptr, uint64_t flags) {
 	LOG("core.dallocx.entry", "ptr: %p, flags: %d", ptr, flags);
 
 	assert(ptr != NULL);
@@ -1910,7 +1910,7 @@ je_dallocx(void *ptr, int flags) {
 }
 
 JEMALLOC_ALWAYS_INLINE size_t
-inallocx(tsdn_t *tsdn, size_t size, int flags) {
+inallocx(tsdn_t *tsdn, size_t size, uint64_t flags) {
 	check_entry_exit_locking(tsdn);
 	size_t usize;
 	/* In case of out of range, let the user see it rather than fail. */
@@ -1920,7 +1920,7 @@ inallocx(tsdn_t *tsdn, size_t size, int flags) {
 }
 
 JEMALLOC_NOINLINE void
-sdallocx_default(void *ptr, size_t size, int flags) {
+sdallocx_default(void *ptr, size_t size, uint64_t flags) {
 	int saved_errno = get_errno();
 	assert(ptr != NULL);
 	assert(malloc_initialized() || malloc_is_initializer());
@@ -1951,7 +1951,7 @@ sdallocx_default(void *ptr, size_t size, int flags) {
 }
 
 JEMALLOC_EXPORT void JEMALLOC_NOTHROW
-je_sdallocx(void *ptr, size_t size, int flags) {
+je_sdallocx(void *ptr, size_t size, uint64_t flags) {
 	LOG("core.sdallocx.entry", "ptr: %p, size: %zu, flags: %d", ptr, size,
 	    flags);
 
@@ -1961,7 +1961,7 @@ je_sdallocx(void *ptr, size_t size, int flags) {
 }
 
 JEMALLOC_EXPORT size_t JEMALLOC_NOTHROW
-JEMALLOC_ATTR(pure) je_nallocx(size_t size, int flags) {
+JEMALLOC_ATTR(pure) je_nallocx(size_t size, uint64_t flags) {
 	size_t  usize;
 	tsdn_t *tsdn;
 

@@ -139,8 +139,8 @@ TEST_BEGIN(test_guarded_decay) {
 	verify_pdirty(arena_ind, sz1 + sz2 + 2 * add_guard_size);
 	verify_pmuzzy(arena_ind, 0);
 
-	tsdn_t *tsdn = tsd_tsdn(tsd_fetch());
-	int     flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	tsdn_t  *tsdn = tsd_tsdn(tsd_fetch());
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	/* Should reuse dirty extents for the two mallocx. */
 	void *p1 = do_mallocx(sz1, flags);

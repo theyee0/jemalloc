@@ -142,7 +142,7 @@ TEST_BEGIN(test_pac_sec_alloc_dalloc_cycle) {
 	expect_d_eq(mallctl("arenas.create", (void *)&arena_ind, &sz, NULL, 0),
 	    0, "Unexpected arenas.create failure");
 
-	int    flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	size_t alloc_size = SC_LARGE_MINCLASS;
 
 	size_t max_bytes;
@@ -274,7 +274,7 @@ TEST_BEGIN(test_pac_sec_dirty_decay_toggle) {
 	expect_d_eq(mallctl("arenas.create", (void *)&arena_ind, &sz, NULL, 0),
 	    0, "Unexpected arenas.create failure");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	size_t alloc_size = SC_LARGE_MINCLASS;
 
 	void *p = mallocx(alloc_size, flags);
@@ -320,7 +320,7 @@ TEST_BEGIN(test_pac_sec_flush_pinned) {
 	    &hooks_ptr, sizeof(hooks_ptr)), 0,
 	    "Unexpected arenas.create failure");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	size_t alloc_size = SC_LARGE_MINCLASS;
 	size_t max_bytes;
 	sz = sizeof(max_bytes);

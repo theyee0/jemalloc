@@ -194,14 +194,14 @@ TEST_BEGIN(test_align_enum) {
 			size_t size = 1 << lg_size;
 			for (size_t lg_align_next = LG_MIN;
 			     lg_align_next <= LG_MAX; ++lg_align_next) {
-				int   flags = MALLOCX_LG_ALIGN(lg_align);
-				void *p = mallocx(1, flags);
+				uint64_t flags = MALLOCX_LG_ALIGN(lg_align);
+				void    *p = mallocx(1, flags);
 				assert_ptr_not_null(
 				    p, "Unexpected mallocx() error");
 				assert_zu_eq(nallocx(1, flags),
 				    TEST_MALLOC_SIZE(p),
 				    "Wrong mallocx() usable size");
-				int flags_next = MALLOCX_LG_ALIGN(
+				uint64_t flags_next = MALLOCX_LG_ALIGN(
 				    lg_align_next);
 				p = rallocx(p, size, flags_next);
 				assert_ptr_not_null(

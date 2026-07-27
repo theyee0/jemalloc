@@ -5,7 +5,7 @@
 
 TEST_BEGIN(test_prof_realloc) {
 	tsd_t      *tsd;
-	int         flags;
+	uint64_t    flags;
 	void       *p, *q;
 	prof_info_t prof_info_p, prof_info_q;
 	prof_cnt_t  cnt_0, cnt_1, cnt_2, cnt_3;

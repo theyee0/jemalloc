@@ -39,11 +39,11 @@ pages_testable(size_t pages) {
 }
 
 /* Shared per-test state, populated by setup_arena. */
-static int    g_alloc_flags;
-static size_t g_epoch_mib[1];
-static size_t g_epoch_miblen;
-static size_t g_npageslabs_mib[5];
-static size_t g_npageslabs_miblen;
+static uint64_t g_alloc_flags;
+static size_t   g_epoch_mib[1];
+static size_t   g_epoch_miblen;
+static size_t   g_npageslabs_mib[5];
+static size_t   g_npageslabs_miblen;
 
 static void
 setup_arena(void) {

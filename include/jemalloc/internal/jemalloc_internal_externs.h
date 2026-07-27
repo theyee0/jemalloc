@@ -56,7 +56,7 @@ extern unsigned ncpus;
 void    *bootstrap_malloc(size_t size);
 void    *bootstrap_calloc(size_t num, size_t size);
 void     bootstrap_free(void *ptr);
-void     sdallocx_default(void *ptr, size_t size, int flags);
+void     sdallocx_default(void *ptr, size_t size, uint64_t flags);
 void     free_default(void *ptr);
 void    *malloc_default(size_t size);
 

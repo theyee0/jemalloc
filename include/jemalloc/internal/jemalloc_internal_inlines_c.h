@@ -565,7 +565,7 @@ je_sdallocx_noflags(void *ptr, size_t size) {
 }
 
 JEMALLOC_ALWAYS_INLINE void JEMALLOC_NOTHROW
-je_sdallocx_impl(void *ptr, size_t size, int flags) {
+je_sdallocx_impl(void *ptr, size_t size, uint64_t flags) {
 	if (flags != 0 || !free_fastpath(ptr, size, true)) {
 		sdallocx_default(ptr, size, flags);
 	}

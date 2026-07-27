@@ -29,20 +29,20 @@ typedef void(write_cb_t)(void *, const char *);
  * z: zero
  * n: alignment
  *
- * aaaaaaaa aaaatttt tttttttt 0znnnnnn
+ * aaaaaaaa aaaaaaaa aaaaaaaa tttttttt tttttttt tttttttt  00zznnnn nnnnnnnn
  */
-#define MALLOCX_ARENA_BITS 12
-#define MALLOCX_TCACHE_BITS 12
-#define MALLOCX_LG_ALIGN_BITS 6
-#define MALLOCX_ARENA_SHIFT 20
-#define MALLOCX_TCACHE_SHIFT 8
+#define MALLOCX_ARENA_BITS 24
+#define MALLOCX_TCACHE_BITS 24
+#define MALLOCX_LG_ALIGN_BITS 12
+#define MALLOCX_ARENA_SHIFT 40
+#define MALLOCX_TCACHE_SHIFT 16
 #define MALLOCX_ARENA_MASK                                                     \
-	((unsigned)(((1U << MALLOCX_ARENA_BITS) - 1) << MALLOCX_ARENA_SHIFT))
+	((uint64_t)(((1ULL << MALLOCX_ARENA_BITS) - 1) << MALLOCX_ARENA_SHIFT))
 /* NB: Arena index bias decreases the maximum number of arenas by 1. */
-#define MALLOCX_ARENA_LIMIT ((unsigned)((1U << MALLOCX_ARENA_BITS) - 1))
+#define MALLOCX_ARENA_LIMIT ((uint64_t)((1ULL << MALLOCX_ARENA_BITS) - 1))
 #define MALLOCX_TCACHE_MASK                                                    \
-	((unsigned)(((1U << MALLOCX_TCACHE_BITS) - 1) << MALLOCX_TCACHE_SHIFT))
-#define MALLOCX_TCACHE_MAX ((unsigned)((1U << MALLOCX_TCACHE_BITS) - 3))
+	((uint64_t)(((1ULL << MALLOCX_TCACHE_BITS) - 1) << MALLOCX_TCACHE_SHIFT))
+#define MALLOCX_TCACHE_MAX ((uint64_t)((1ULL << MALLOCX_TCACHE_BITS) - 3))
 #define MALLOCX_LG_ALIGN_MASK ((1 << MALLOCX_LG_ALIGN_BITS) - 1)
 /* Use MALLOCX_ALIGN_GET() if alignment may not be specified in flags. */
 #define MALLOCX_ALIGN_GET_SPECIFIED(flags)                                     \
@@ -52,10 +52,10 @@ typedef void(write_cb_t)(void *, const char *);
 #define MALLOCX_ZERO_GET(flags) ((bool)(flags & MALLOCX_ZERO))
 
 #define MALLOCX_TCACHE_GET(flags)                                              \
-	(((unsigned)((flags & MALLOCX_TCACHE_MASK) >> MALLOCX_TCACHE_SHIFT))   \
+	(((uint64_t)((flags & MALLOCX_TCACHE_MASK) >> MALLOCX_TCACHE_SHIFT))   \
 	    - 2)
 #define MALLOCX_ARENA_GET(flags)                                               \
-	(((unsigned)(((unsigned)flags) >> MALLOCX_ARENA_SHIFT)) - 1)
+	(((uint64_t)(((uint64_t)flags) >> MALLOCX_ARENA_SHIFT)) - 1)
 
 /* Smallest size class to support. */
 #define TINY_MIN (1U << LG_TINY_MIN)

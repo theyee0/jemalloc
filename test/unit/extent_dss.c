@@ -41,7 +41,7 @@ TEST_BEGIN(test_dss_primary_alloc_real_sbrk) {
 
 	size_t size = SC_LARGE_MINCLASS;
 	size_t alignment = PAGE << 4;
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE |
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE |
 	    MALLOCX_ALIGN(alignment);
 	void *ptr = mallocx(size, flags);
 	expect_ptr_not_null(ptr, "Unexpected mallocx failure");

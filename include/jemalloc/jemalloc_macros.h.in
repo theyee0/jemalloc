@@ -20,17 +20,17 @@
      ((int)(((size_t)(a) < (size_t)INT_MAX) ? ffs((int)(a))-1 :	\
      ffs((int)(((size_t)(a))>>32))+31))
 #endif
-#define MALLOCX_ZERO	((int)0x40)
+#define MALLOCX_ZERO	((uint64_t)0x3000)
 /*
  * Bias tcache index bits so that 0 encodes "automatic tcache management", and 1
  * encodes MALLOCX_TCACHE_NONE.
  */
-#define MALLOCX_TCACHE(tc)	((int)(((tc)+2) << 8))
+#define MALLOCX_TCACHE(tc)	((uint64_t)(((tc)+2) << MALLOCX_TCACHE_SHIFT))
 #define MALLOCX_TCACHE_NONE	MALLOCX_TCACHE(-1)
 /*
  * Bias arena index bits so that 0 encodes "use an automatically chosen arena".
  */
-#define MALLOCX_ARENA(a)	((((int)(a))+1) << 20)
+#define MALLOCX_ARENA(a)	((((uint64_t)(a))+1) << MALLOCX_ARENA_SHIFT)
 
 /*
  * Use as arena index in "arena.<i>.{purge,decay,dss}" and

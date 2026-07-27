@@ -12,7 +12,7 @@ TEST_BEGIN(test_thread_arena_resume_percpu) {
 
 	unsigned limit = percpu_arena_ind_limit(opt_percpu_arena);
 	/* Bypass the tcache so every allocation and free hits the arena. */
-	const int flags = MALLOCX_TCACHE_NONE;
+	const uint64_t flags = MALLOCX_TCACHE_NONE;
 
 	void *warm = mallocx(1, 0);
 	expect_ptr_not_null(warm, "Unexpected mallocx() failure");

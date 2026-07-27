@@ -140,7 +140,7 @@ get_arena_pmuzzy(unsigned arena_ind) {
 }
 
 static inline void *
-do_mallocx(size_t size, int flags) {
+do_mallocx(size_t size, uint64_t flags) {
 	void *p = mallocx(size, flags);
 	expect_ptr_not_null(p, "Unexpected mallocx() failure");
 	return p;
@@ -148,7 +148,7 @@ do_mallocx(size_t size, int flags) {
 
 static inline void
 generate_dirty(unsigned arena_ind, size_t size) {
-	int   flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
-	void *p = do_mallocx(size, flags);
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	void    *p = do_mallocx(size, flags);
 	dallocx(p, flags);
 }

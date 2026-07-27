@@ -4,7 +4,7 @@
 
 static void
 test_combinations(
-    szind_t ind, size_t sizes_array[N_PTRS], int flags_array[N_PTRS]) {
+    szind_t ind, size_t sizes_array[N_PTRS], uint64_t flags_array[N_PTRS]) {
 #define MALLCTL_STR_LEN 64
 	assert(opt_prof && opt_prof_stats);
 
@@ -41,9 +41,9 @@ test_combinations(
 	uint64_t accum_count = 0;
 
 	for (size_t i = 0; i < N_PTRS; ++i) {
-		size_t sz = sizes_array[i];
-		int    flags = flags_array[i];
-		void  *p = mallocx(sz, flags);
+		size_t   sz = sizes_array[i];
+		uint64_t flags = flags_array[i];
+		void    *p = mallocx(sz, flags);
 		assert_ptr_not_null(p, "malloc() failed");
 		assert(TEST_MALLOC_SIZE(p) == sz_index2size(ind));
 		ptrs[i] = p;
@@ -70,8 +70,8 @@ test_combinations(
 	}
 
 	for (size_t i = 0; i < N_PTRS; ++i) {
-		size_t sz = sizes_array[i];
-		int    flags = flags_array[i];
+		size_t   sz = sizes_array[i];
+		uint64_t flags = flags_array[i];
 		sdallocx(ptrs[i], sz, flags);
 		live_req_sum -= sz;
 		live_count--;
@@ -97,8 +97,8 @@ test_combinations(
 
 static void
 test_szind_wrapper(szind_t ind) {
-	size_t sizes_array[N_PTRS];
-	int    flags_array[N_PTRS];
+	size_t   sizes_array[N_PTRS];
+	uint64_t flags_array[N_PTRS];
 	for (size_t i = 0, sz = sz_index2size(ind) - N_PTRS; i < N_PTRS;
 	     ++i, ++sz) {
 		sizes_array[i] = sz;
@@ -120,9 +120,9 @@ TEST_END
 
 static void
 test_szind_aligned_wrapper(szind_t ind, unsigned lg_align) {
-	size_t sizes_array[N_PTRS];
-	int    flags_array[N_PTRS];
-	int    flags = MALLOCX_LG_ALIGN(lg_align);
+	size_t   sizes_array[N_PTRS];
+	uint64_t flags_array[N_PTRS];
+	uint64_t flags = MALLOCX_LG_ALIGN(lg_align);
 	for (size_t i = 0, sz = sz_index2size(ind) - N_PTRS; i < N_PTRS;
 	     ++i, ++sz) {
 		sizes_array[i] = sz;

@@ -19,7 +19,7 @@ TEST_BEGIN(test_large_ralloc_no_move_expand_fail) {
 	expect_d_eq(mallctl("arenas.create", (void *)&arena_ind, &sz, NULL, 0),
 	    0, "Unexpected mallctl() failure");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	size_t large_sz = SC_LARGE_MINCLASS;
 	/* Allocate several blocks to prevent expansion of the first. */

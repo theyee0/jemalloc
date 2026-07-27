@@ -97,7 +97,7 @@ do_arena_reset_pre(unsigned arena_ind, void ***ptrs, unsigned *nptrs) {
 #define NLARGE 32
 	unsigned nsmall, nlarge, i;
 	size_t   sz;
-	int      flags;
+	uint64_t flags;
 	tsdn_t  *tsdn;
 
 	flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
@@ -113,13 +113,13 @@ do_arena_reset_pre(unsigned arena_ind, void ***ptrs, unsigned *nptrs) {
 		sz = get_small_size(i);
 		(*ptrs)[i] = mallocx(sz, flags);
 		expect_ptr_not_null((*ptrs)[i],
-		    "Unexpected mallocx(%zu, %#x) failure", sz, flags);
+		    "Unexpected mallocx(%zu, %"PRIx64") failure", sz, flags);
 	}
 	for (i = 0; i < nlarge; i++) {
 		sz = get_large_size(i);
 		(*ptrs)[nsmall + i] = mallocx(sz, flags);
 		expect_ptr_not_null((*ptrs)[i],
-		    "Unexpected mallocx(%zu, %#x) failure", sz, flags);
+		    "Unexpected mallocx(%zu, %"PRIx64") failure", sz, flags);
 	}
 
 	tsdn = tsdn_fetch();

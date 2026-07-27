@@ -86,7 +86,7 @@ TEST_BEGIN(test_dispatch_small_no_tcache) {
 	test_skip_if(opt_prof);
 
 	unsigned arena_ind = create_fresh_arena();
-	int      flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	size_t   sz = bin_infos[0].reg_size;
 
 	refresh_stats();
@@ -120,7 +120,7 @@ TEST_BEGIN(test_dispatch_small_with_tcache) {
 	test_skip_if(opt_prof);
 
 	unsigned arena_ind = create_fresh_arena();
-	int      flags = MALLOCX_ARENA(arena_ind);
+	uint64_t flags = MALLOCX_ARENA(arena_ind);
 	size_t   sz = bin_infos[0].reg_size;
 
 	/* Flush any per-thread tcache so this arena's tcache slot starts cold. */
@@ -170,7 +170,7 @@ TEST_BEGIN(test_dispatch_large_routes_on_tcache_max) {
 	expect_d_eq(mallctl("thread.tcache.flush", NULL, NULL, NULL, 0), 0,
 	    "thread.tcache.flush failed");
 
-	int flags = MALLOCX_ARENA(arena_ind);
+	uint64_t flags = MALLOCX_ARENA(arena_ind);
 
 	/* Above tcache_max: must hit arena_malloc_hard + large_dalloc. */
 	size_t too_big;

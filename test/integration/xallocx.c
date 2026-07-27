@@ -206,9 +206,9 @@ TEST_BEGIN(test_extra_small) {
 TEST_END
 
 TEST_BEGIN(test_extra_large) {
-	int    flags = MALLOCX_ARENA(arena_ind());
-	size_t smallmax, large1, large2, large3, largemax;
-	void  *p;
+	uint64_t flags = MALLOCX_ARENA(arena_ind());
+	size_t   smallmax, large1, large2, large3, largemax;
+	void    *p;
 
 	/* Get size classes. */
 	smallmax = get_small_size(get_nsmall() - 1);
@@ -314,9 +314,9 @@ validate_fill(const void *p, uint8_t c, size_t offset, size_t len) {
 
 static void
 test_zero(size_t szmin, size_t szmax) {
-	int    flags = MALLOCX_ARENA(arena_ind()) | MALLOCX_ZERO;
-	size_t sz, nsz;
-	void  *p;
+	uint64_t flags = MALLOCX_ARENA(arena_ind()) | MALLOCX_ZERO;
+	size_t   sz, nsz;
+	void    *p;
 #define FILL_BYTE 0x7aU
 
 	sz = szmax;

@@ -160,7 +160,7 @@ os_pages_map(void *addr, size_t size, size_t alignment, bool *commit) {
 	 * of existing mappings, and we only want to create new mappings.
 	 */
 	{
-		int flags = mmap_flags;
+		uint64_t flags = mmap_flags;
 #	ifdef __NetBSD__
 		/*
 		 * On NetBSD PAGE for a platform is defined to the
@@ -298,7 +298,7 @@ pages_map(void *addr, size_t size, size_t alignment, bool *commit) {
 		}
 
 		int prot = *commit ? PAGES_PROT_COMMIT : PAGES_PROT_DECOMMIT;
-		int flags = mmap_flags;
+		uint64_t flags = mmap_flags;
 
 		if (addr != NULL) {
 			flags |= MAP_FIXED | MAP_EXCL;

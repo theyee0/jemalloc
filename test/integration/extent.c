@@ -6,12 +6,12 @@
 
 static void
 test_extent_body(unsigned arena_ind) {
-	void  *p;
-	size_t large0, large1, large2, sz;
-	size_t purge_mib[3];
-	size_t purge_miblen;
-	int    flags;
-	bool   xallocx_success_a, xallocx_success_b, xallocx_success_c;
+	void    *p;
+	size_t   large0, large1, large2, sz;
+	size_t   purge_mib[3];
+	size_t   purge_miblen;
+	uint64_t flags;
+	bool     xallocx_success_a, xallocx_success_b, xallocx_success_c;
 
 	flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 

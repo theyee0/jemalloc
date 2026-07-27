@@ -218,7 +218,7 @@ TEST_BEGIN(test_decay_ticks) {
 TEST_END
 
 static void
-decay_ticker_helper(unsigned arena_ind, int flags, bool dirty, ssize_t dt,
+decay_ticker_helper(unsigned arena_ind, uint64_t flags, bool dirty, ssize_t dt,
     uint64_t dirty_npurge0, uint64_t muzzy_npurge0, bool terminate_asap) {
 #define NINTERVALS 101
 	nstime_t time, update_interval, decay_ms, deadline;
@@ -270,7 +270,7 @@ TEST_BEGIN(test_decay_ticker) {
 	ssize_t  ddt = opt_dirty_decay_ms;
 	ssize_t  mdt = opt_muzzy_decay_ms;
 	unsigned arena_ind = do_arena_create(ddt, mdt);
-	int      flags = (MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE);
+	uint64_t flags = (MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE);
 	void    *ps[NPS];
 
 	/*
@@ -327,7 +327,7 @@ TEST_BEGIN(test_decay_nonmonotonic) {
 	test_skip_if(is_background_thread_enabled());
 	test_skip_if(opt_hpa);
 #define NPS (SMOOTHSTEP_NSTEPS + 1)
-	int      flags = (MALLOCX_ARENA(0) | MALLOCX_TCACHE_NONE);
+	uint64_t flags = (MALLOCX_ARENA(0) | MALLOCX_TCACHE_NONE);
 	void    *ps[NPS];
 	uint64_t npurge0 = 0;
 	uint64_t npurge1 = 0;
@@ -408,7 +408,7 @@ TEST_BEGIN(test_decay_never) {
 	test_skip_if(opt_hpa);
 
 	unsigned arena_ind = do_arena_create(-1, -1);
-	int      flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	expect_zu_eq(get_arena_pdirty(arena_ind), 0, "Unexpected dirty pages");
 	expect_zu_eq(get_arena_pmuzzy(arena_ind), 0, "Unexpected muzzy pages");
 	size_t sizes[] = {16, PAGE << 2, HUGEPAGE << 2};

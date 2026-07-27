@@ -70,7 +70,7 @@ ssize_t malloc_write_fd(int fd, const void *buf, size_t count);
 ssize_t malloc_read_fd(int fd, void *buf, size_t count);
 
 static inline int
-malloc_open(const char *path, int flags) {
+malloc_open(const char *path, uint64_t flags) {
 #if defined(JEMALLOC_USE_SYSCALL) && defined(SYS_open)
 	return (int)syscall(SYS_open, path, flags);
 #elif defined(JEMALLOC_USE_SYSCALL) && defined(SYS_openat)

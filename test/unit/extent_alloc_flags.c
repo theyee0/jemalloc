@@ -192,7 +192,7 @@ TEST_BEGIN(test_pinned_shrink) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 	void *ptr = mallocx(SC_LARGE_MINCLASS + PAGE, flags);
 	expect_ptr_not_null(ptr, "alloc failed");
 	unsigned split_calls_before = pinned_split_calls;
@@ -220,7 +220,7 @@ TEST_BEGIN(test_pinned_remnant_lock) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	void *p1 = mallocx(SC_LARGE_MINCLASS, flags);
 	expect_ptr_not_null(p1, "first alloc failed");
@@ -250,7 +250,7 @@ TEST_BEGIN(test_pinned_reuse) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	void *p1 = mallocx(PAGE * 2, flags);
 	expect_ptr_not_null(p1, "first alloc failed");
@@ -281,7 +281,7 @@ TEST_BEGIN(test_pinned_realloc) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	/*
 	 * Reallocs within the large-class range shrink/grow in place; the
@@ -321,7 +321,7 @@ TEST_BEGIN(test_pinned_reset) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	/* Allocate several pinned extents, leave them live. */
 	void *ptrs[4];
@@ -371,7 +371,7 @@ TEST_BEGIN(test_pinned_destroy) {
 	    &hooks_ptr, sizeof(hooks_ptr)),
 	    "arena creation failed");
 
-	int flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
+	uint64_t flags = MALLOCX_ARENA(arena_ind) | MALLOCX_TCACHE_NONE;
 
 	size_t mapped_initial = config_stats ? get_arena_mapped(arena_ind) : 0;
 
